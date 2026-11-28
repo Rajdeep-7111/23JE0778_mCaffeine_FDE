@@ -154,6 +154,4 @@ All rules are in **[`potrack/policy.py`](potrack/policy.py)**. The HTML pages ([
   - pulling POs straight from the shared mailbox.
 - Logging out ends the browser session at once. An API bearer token stays valid until it expires (1 hour).
 
-## AI usage
 
-Built with Claude Code. The unedited session export is in [`ai-session/`](ai-session/).

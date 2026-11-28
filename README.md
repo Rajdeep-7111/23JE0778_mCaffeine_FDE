@@ -1,8 +1,8 @@
 # PO Tracker: purchase order intake and approval (PEP Brands FDE assignment)
 
-**Admission number:** `<ADMISSION_NUMBER>` · **Name:** `<FULL NAME>`
+**Admission number:** `<23JE0778>` · **Name:** `<RAJDEEP SONKAR>`
 
-**Live URL:** `<https://your-app.onrender.com>` · health check: `<https://your-app.onrender.com>/health`
+**Live URL:** `<https://two3je0778-mcaffeine-fde.onrender.com>` · health check: `<https://two3je0778-mcaffeine-fde.onrender.com>/health`
 (Render's free tier sleeps when idle: the first request after a pause can take up to a minute.)
 
 | Login (username or email) | Role | Why it exists |
@@ -12,7 +12,7 @@
 | `approver1` / `approver1@potrack.example.com` | Approver | Decides POs |
 | `lead1` / `lead1@potrack.example.com` | Creator + Approver | Shows nobody can approve their own PO |
 
-All four use the password `<DEMO_USER_PASSWORD>` (test accounts only).
+All four use the password `<Rj-PoTrack-2026>` (test accounts only).
 
 ## What works
 

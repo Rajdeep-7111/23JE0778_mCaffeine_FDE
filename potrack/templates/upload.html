@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Upload PO{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Upload a purchase order</h1>
+  <p class="muted">One PDF, up to 5 MB. The tool reads it and fills the form for you to review. Nothing goes for approval until you submit.</p>
+  {% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+  <form method="post" action="/pos/new" enctype="multipart/form-data" class="stack" id="upload-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="drop">
+      <input type="file" name="file" accept="application/pdf,.pdf" required>
+      <span>Choose the PO PDF</span>
+    </label>
+    <button class="primary" id="upload-btn">Upload and read</button>
+    <p class="muted small" id="upload-wait" hidden>Reading the PDF… scanned PDFs are read with OCR and can take up to a minute.</p>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.getElementById('upload-form').addEventListener('submit', function () {
+    var btn = document.getElementById('upload-btn');
+    btn.disabled = true; btn.textContent = 'Reading…';
+    document.getElementById('upload-wait').hidden = false;
+  });
+</script>
+{% endblock %}

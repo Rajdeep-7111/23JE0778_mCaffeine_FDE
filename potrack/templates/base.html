@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PO Tracker{% endblock %} · PEP Brands</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/pos"><span class="brand-mark">PO</span> Tracker</a>
+  {% if user %}
+  <nav class="mainnav">
+    {% if user.is_creator %}<a href="/pos?view=mine">My POs</a><a href="/pos/new">Upload PO</a>{% endif %}
+    {% if user.is_approver %}<a href="/pos?view=to_decide">To decide</a><a href="/pos?view=decided">Decided</a>{% endif %}
+  </nav>
+  <div class="who">
+    <span>{{ user.full_name }} <small>({{ user.username }} · {{ user.role_label }})</small></span>
+    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Sign out</button></form>
+  </div>
+  {% endif %}
+</header>
+<main class="page">
+  {% for kind, message in flashes %}<div class="notice {{ kind }}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

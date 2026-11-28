@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ views[view] }}{% endblock %}
+{% block content %}
+<div class="row-between">
+  <h1>{{ views[view] }}</h1>
+  {% if user.is_creator %}<a class="button primary" href="/pos/new">Upload PO</a>{% endif %}
+</div>
+{% if tabs|length > 1 %}
+<nav class="tabs">
+  {% for t in tabs %}<a href="/pos?view={{ t }}" class="{{ 'active' if t == view }}">{{ views[t] }}</a>{% endfor %}
+</nav>
+{% endif %}
+
+{% if pos %}
+<div class="table-wrap">
+<table class="list">
+  <thead><tr><th>PO number</th><th>Vendor</th><th>PO date</th><th class="num">PO total</th><th>Status</th>{% if view != 'mine' %}<th>Raised by</th>{% endif %}<th>Updated</th></tr></thead>
+  <tbody>
+  {% for po in pos %}
+    {% set calc = calculated_total(po) %}
+    <tr>
+      <td><a href="/pos/{{ po.id }}">{{ po.po_number or '(no number yet)' }}</a></td>
+      <td>{{ po.vendor_name or '—' }}</td>
+      <td>{{ date(po.po_date) or '—' }}</td>
+      <td class="num">{{ money(po.total_paise) or '—' }}
+        {% if calc is not none and po.total_paise is not none and (calc - po.total_paise)|abs > tolerance %}<span class="flag" title="Lines add up to {{ money(calc) }}">≠ lines</span>{% endif %}
+      </td>
+      <td><span class="badge {{ po.status|lower }}">{{ po.status }}</span></td>
+      {% if view != 'mine' %}<td>{{ po.creator.full_name }}</td>{% endif %}
+      <td class="muted">{{ when(po.updated_at) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="card empty">
+  {% if view == 'mine' %}You haven't raised any POs yet. <a href="/pos/new">Upload your first PO PDF.</a>
+  {% elif view == 'to_decide' %}Nothing is waiting for your decision.
+  {% else %}No POs have been approved or rejected yet.{% endif %}
+</div>
+{% endif %}
+{% endblock %}

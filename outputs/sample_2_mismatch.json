@@ -1,0 +1,75 @@
+{
+  "po_number": "PO-2026-003",
+  "po_date": "2026-11-20",
+  "vendor_name": "XYZ Cosmetics LLP",
+  "line_items": [
+    {
+      "sku": "MC-001",
+      "description": "Body Wash 200ml",
+      "quantity": "500",
+      "unit_price": "120.00",
+      "line_total": "60000.00"
+    },
+    {
+      "sku": "MC-014",
+      "description": "Coffee Face Scrub 100g",
+      "quantity": "300",
+      "unit_price": "95.00",
+      "line_total": "28500.00"
+    },
+    {
+      "sku": "HY-203",
+      "description": "Sunscreen SPF50 50ml",
+      "quantity": "200",
+      "unit_price": "180.00",
+      "line_total": "36000.00"
+    }
+  ],
+  "document_total": "142500.00",
+  "calculated_total": "124500.00",
+  "totals_match": false,
+  "extraction_method": "text_layer",
+  "summary": "4 of 4 header fields and 3 line items were filled in from the PDF's text. Compare them with the original before submitting.",
+  "warnings": [],
+  "quality_tests": {
+    "text_layer": {
+      "readable": true,
+      "reason": null,
+      "char_count": 509,
+      "ordinary_share": 1.0,
+      "landmarks": 5
+    }
+  },
+  "checks": {
+    "required": {
+      "result": "pass",
+      "messages": [
+        "PO number, date, vendor and total are all present."
+      ]
+    },
+    "numbers": {
+      "result": "pass",
+      "messages": [
+        "All quantities and prices are positive numbers."
+      ]
+    },
+    "line_math": {
+      "result": "pass",
+      "messages": [
+        "All 3 lines add up."
+      ]
+    },
+    "po_math": {
+      "result": "fail",
+      "messages": [
+        "The lines add up to ₹1,24,500.00, but the PO total says ₹1,42,500.00 (difference ₹18,000.00)."
+      ]
+    },
+    "duplicate": {
+      "result": "pass",
+      "messages": [
+        "This PO number is not used by any other PO."
+      ]
+    }
+  }
+}

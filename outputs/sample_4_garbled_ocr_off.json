@@ -1,0 +1,56 @@
+{
+  "po_number": null,
+  "po_date": null,
+  "vendor_name": null,
+  "line_items": [],
+  "document_total": null,
+  "calculated_total": null,
+  "totals_match": null,
+  "extraction_method": "none",
+  "summary": "This PDF can't be read automatically: its text layer is garbled (only 11% of the characters are normal letters, digits or punctuation). Please type the details from the PDF into the form.",
+  "warnings": [],
+  "quality_tests": {
+    "text_layer": {
+      "readable": false,
+      "reason": "its text layer is garbled (only 11% of the characters are normal letters, digits or punctuation)",
+      "char_count": 328,
+      "ordinary_share": 0.113,
+      "landmarks": 0
+    }
+  },
+  "checks": {
+    "required": {
+      "result": "fail",
+      "messages": [
+        "PO number is missing.",
+        "PO date is missing.",
+        "Vendor is missing.",
+        "PO total is missing."
+      ]
+    },
+    "numbers": {
+      "result": "pass",
+      "messages": [
+        "No line items to check."
+      ]
+    },
+    "line_math": {
+      "result": "warn",
+      "messages": [
+        "Line items not checked: this PO has no line items."
+      ]
+    },
+    "po_math": {
+      "result": "warn",
+      "messages": [
+        "Line items not checked: there are no lines to add up."
+      ]
+    },
+    "duplicate": {
+      "result": "warn",
+      "messages": [
+        "Enter a PO number to check for duplicates."
+      ]
+    }
+  }
+}

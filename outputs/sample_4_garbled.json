@@ -1,0 +1,92 @@
+{
+  "po_number": "PO-2026-005",
+  "po_date": "2026-11-22",
+  "vendor_name": "Green Leaf Naturals",
+  "line_items": [
+    {
+      "sku": "HY-305",
+      "description": "Niacinamide Face Toner 150ml",
+      "quantity": "600",
+      "unit_price": "88.00",
+      "line_total": "52800.00"
+    },
+    {
+      "sku": "HY-311",
+      "description": "Ceramide Moisturiser 50g",
+      "quantity": "450",
+      "unit_price": "132.00",
+      "line_total": "59400.00"
+    },
+    {
+      "sku": "MC-042",
+      "description": "Coffee Lip Balm 4.5g",
+      "quantity": "1200",
+      "unit_price": "28.50",
+      "line_total": "34200.00"
+    },
+    {
+      "sku": "HY-320",
+      "description": "Hyaluronic Sheet Mask 25ml",
+      "quantity": "1000",
+      "unit_price": "45.00",
+      "line_total": "45000.00"
+    }
+  ],
+  "document_total": "191400.00",
+  "calculated_total": "191400.00",
+  "totals_match": true,
+  "extraction_method": "ocr",
+  "summary": "The text inside this PDF couldn't be used: its text layer is garbled (only 11% of the characters are normal letters, digits or punctuation). The page image was read with OCR instead.",
+  "warnings": [
+    "Read by OCR from the page image: check every value against the PDF before submitting.",
+    "OCR was unsure about: total."
+  ],
+  "quality_tests": {
+    "text_layer": {
+      "readable": false,
+      "reason": "its text layer is garbled (only 11% of the characters are normal letters, digits or punctuation)",
+      "char_count": 328,
+      "ordinary_share": 0.113,
+      "landmarks": 0
+    },
+    "ocr": {
+      "readable": true,
+      "reason": null,
+      "char_count": 799,
+      "ordinary_share": 0.997,
+      "landmarks": 5
+    }
+  },
+  "checks": {
+    "required": {
+      "result": "pass",
+      "messages": [
+        "PO number, date, vendor and total are all present."
+      ]
+    },
+    "numbers": {
+      "result": "pass",
+      "messages": [
+        "All quantities and prices are positive numbers."
+      ]
+    },
+    "line_math": {
+      "result": "pass",
+      "messages": [
+        "All 4 lines add up."
+      ]
+    },
+    "po_math": {
+      "result": "pass",
+      "messages": [
+        "Lines add up to the PO total of ₹1,91,400.00."
+      ]
+    },
+    "duplicate": {
+      "result": "pass",
+      "messages": [
+        "This PO number is not used by any other PO."
+      ]
+    }
+  }
+}

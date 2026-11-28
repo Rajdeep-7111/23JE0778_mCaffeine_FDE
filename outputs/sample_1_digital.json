@@ -1,0 +1,89 @@
+{
+  "po_number": "PO-2026-001",
+  "po_date": "2026-11-15",
+  "vendor_name": "ABC Industries",
+  "line_items": [
+    {
+      "sku": "MC-001",
+      "description": "Body Wash 200ml",
+      "quantity": "500",
+      "unit_price": "120.00",
+      "line_total": "60000.00"
+    },
+    {
+      "sku": "MC-014",
+      "description": "Coffee Face Scrub 100g",
+      "quantity": "300",
+      "unit_price": "95.00",
+      "line_total": "28500.00"
+    },
+    {
+      "sku": "HY-203",
+      "description": "Sunscreen SPF50 50ml",
+      "quantity": "200",
+      "unit_price": "180.00",
+      "line_total": "36000.00"
+    },
+    {
+      "sku": "MC-027",
+      "description": "Coffee Body Scrub with Arabica Extract and Walnut Shell 250g",
+      "quantity": "150",
+      "unit_price": "210.00",
+      "line_total": "31500.00"
+    },
+    {
+      "sku": "HY-118",
+      "description": "Vitamin C Face Serum 30ml",
+      "quantity": "400",
+      "unit_price": "245.50",
+      "line_total": "98200.00"
+    }
+  ],
+  "document_total": "254200.00",
+  "calculated_total": "254200.00",
+  "totals_match": true,
+  "extraction_method": "text_layer",
+  "summary": "4 of 4 header fields and 5 line items were filled in from the PDF's text. Compare them with the original before submitting.",
+  "warnings": [],
+  "quality_tests": {
+    "text_layer": {
+      "readable": true,
+      "reason": null,
+      "char_count": 627,
+      "ordinary_share": 1.0,
+      "landmarks": 5
+    }
+  },
+  "checks": {
+    "required": {
+      "result": "pass",
+      "messages": [
+        "PO number, date, vendor and total are all present."
+      ]
+    },
+    "numbers": {
+      "result": "pass",
+      "messages": [
+        "All quantities and prices are positive numbers."
+      ]
+    },
+    "line_math": {
+      "result": "pass",
+      "messages": [
+        "All 5 lines add up."
+      ]
+    },
+    "po_math": {
+      "result": "pass",
+      "messages": [
+        "Lines add up to the PO total of ₹2,54,200.00."
+      ]
+    },
+    "duplicate": {
+      "result": "pass",
+      "messages": [
+        "This PO number is not used by any other PO."
+      ]
+    }
+  }
+}

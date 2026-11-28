@@ -128,6 +128,11 @@ _PG_GUARD = [
     CREATE TRIGGER history_events_append_only BEFORE UPDATE OR DELETE ON history_events
     FOR EACH ROW EXECUTE FUNCTION history_events_block_change()
     """,
+    # Supabase also exposes the public schema through its REST API (PostgREST) to anyone holding the
+    # publishable/anon key. Row-level security with no policies makes that API see nothing. The app
+    # connects as the tables' owner, which bypasses RLS, so it is unaffected.
+    *[f"ALTER TABLE {t} ENABLE ROW LEVEL SECURITY"
+      for t in ("users", "purchase_orders", "line_items", "history_events")],
 ]
 _SQLITE_GUARD = [
     """CREATE TRIGGER IF NOT EXISTS history_events_no_update BEFORE UPDATE ON history_events
